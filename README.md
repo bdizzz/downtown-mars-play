@@ -19,7 +19,7 @@ New games start with a short welcome and a tutorial. **Help** in the game's menu
 
 ## Downloads
 
-Each new version gets a release on the [Releases page](https://github.com/bdizzz/downtown-mars-play/releases), with what changed and the web build as a zip (`index.html` at the top), ready to host on a site of your own (itch.io, say).
+Each new version gets a release on the [Releases page](https://github.com/bdizzz/downtown-mars-play/releases), with what changed and that version's web build as a zip.
 
 ## Report a bug
 
