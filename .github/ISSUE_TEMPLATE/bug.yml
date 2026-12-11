@@ -1,0 +1,52 @@
+name: Bug report
+description: Something in the game went wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for playing, and for taking the time to report this.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be made to happen again?
+      description: The steps, if you know them. "Not sure" is fine.
+      placeholder: |
+        1. Build a dorm on floor 2
+        2. Dig the slot next to it
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: At the bottom of the game's menu (Esc or ☰), e.g. v0.8.3.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where were you playing?
+      options:
+        - mars.bryon.site in a browser
+        - Installed as an app (Add to Home Screen, or installed from the browser)
+        - A PR preview (mars.bryon.site/preview/…)
+        - A downloaded zip from Releases
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. MacBook, Chrome 131 / iPhone 15, Safari
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or a save file
+      description: Drag in a screenshot, or a save exported from the menu. Anything else that might help goes here too.
