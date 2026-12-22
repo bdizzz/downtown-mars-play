@@ -11,8 +11,14 @@ import{$ as e,Ar as t,Bn as n,Cn as r,Ct as i,D as a,Dr as o,Et as s,Fn as c,Fr 
   }
 `;function Cn(e,t=`0.0`,n=!1){let r=e.onBeforeCompile,i=e.customProgramCacheKey();return e.onBeforeCompile=(i,a)=>{r.call(e,i,a),Object.assign(i.uniforms,{uDust:yn,uCaked:xn}),i.vertexShader=i.vertexShader.replace(`#include <common>`,`#include <common>
 varying vec3 vDustPos;
-varying float vDustUp;`).replace(`#include <project_vertex>`,`vDustPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+varying float vDustUp;`).replace(`#include <project_vertex>`,`#ifdef USE_INSTANCING
+// What's drawn as instances moves about: its dust goes with it.
+vDustPos = transformed;
+vDustUp = objectNormal.y;
+#else
+vDustPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
 vDustUp = normalize(mat3(modelMatrix) * objectNormal).y;
+#endif
 #include <project_vertex>`),i.fragmentShader=i.fragmentShader.replace(`#include <common>`,`#include <common>\n${Sn}`).replace(`#include <color_fragment>`,`#include <color_fragment>
       {
         float dn = dustNoise(vDustPos.xz * 1.1 + vDustPos.y * 0.6) * 0.65 + dustNoise(vDustPos.xz * 4.3 - vDustPos.y * 2.1) * 0.35;
