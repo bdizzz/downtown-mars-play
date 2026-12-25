@@ -1,0 +1,1 @@
+import"./pixi-CoFRIPhk.js";
