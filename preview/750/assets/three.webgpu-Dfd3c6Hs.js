@@ -1,0 +1,1 @@
+export{dt as WebGPURenderer}from"./three-BcUNU6hn.js";
